@@ -238,7 +238,7 @@ Primeri so bili načrtovani pred implementacijo. Stolpec *Stanje* pove, kateri s
 
 ## Stanje preverjanja
 
-Stanje po tretjem, zadnjem sklopu MVP (US-01 do US-06). Samodejni testi so v `backend/test/` in se zaženejo z `npm test`. Trenutno jih je 106 in vsi uspejo. Testi uporabljajo svojo bazo v pomnilniku in nadzorovan današnji dan (sreda, 11. 11. 2026), ki ga lahko premaknejo, da preverijo prevzem in vračilo na druge dni. Kjer zahteva mora biti zavrnjena, test preveri tudi, da se v bazi ni nič spremenilo.
+Stanje po tretjem, zadnjem sklopu MVP (US-01 do US-06). Samodejni testi so v `backend/test/` in se zaženejo z `npm test`. Trenutno jih je 114 in vsi uspejo. Testi uporabljajo svojo bazo v pomnilniku in nadzorovan današnji dan (sreda, 11. 11. 2026), ki ga lahko premaknejo, da preverijo prevzem in vračilo na druge dni. Kjer zahteva mora biti zavrnjena, test preveri tudi, da se v bazi ni nič spremenilo.
 
 | Zgodba | Kriterij | Samodejni test | Opomba |
 |---|---|---|---|
@@ -274,6 +274,10 @@ Stanje po tretjem, zadnjem sklopu MVP (US-01 do US-06). Samodejni testi so v `ba
 | US-06 | 3 zamuda | `vracilo.test.js`: dnevi zamude pred vračilom in po njem, zadnji dan brez zamude, polnoč po ljubljanskem času, premik ure jeseni in spomladi; v bazi ni stolpca za zamudo | |
 | US-06 | 4 ponovno vračilo (R2) | `vracilo.test.js`: 409, čas, opomba in stanje kosa ostanejo | |
 | US-06 | 5 prizadete rezervacije | `vracilo.test.js`: odgovor našteje še neizpeljane rezervacije kosa; prevzem je blokiran; skrbnik jih zavrne oziroma prekliče z razlogom, član razlog vidi | seznam na zaslonu nariše frontend (`rezervacije.js`) |
+| US-11 | 1 samo `PREVZETA` z rokom pred danes | `zamude.test.js`: začetni podatki (KOLO-01), druga stanja z minulim rokom niso zraven | |
+| US-11 | 2 član z e-naslovom, kos, datum do, zamuda; od največje | `zamude.test.js`: vsa polja, vrstni red od največje zamude (vstavljene v drugačnem vrstnem redu), deaktiviran član ostane | |
+| US-11 | 3 rok danes ni na seznamu | `zamude.test.js`: rok danes ne, ob 23:59 še ne, ob ljubljanski polnoči da (1 dan) | |
+| US-11 | 4 po vračilu izgine | `zamude.test.js`: vračilo prek API, seznam je prazen | samo skrbnik: član in administrator 403, neprijavljen 401. Specifikacija: `docs/specs/002-zamujena-vracila/` |
 | US-12 | 1 samo `PREVZETA`/`VRNJENA`, od najnovejše | `zgodovina.test.js`: druga stanja in drugi kosi niso zraven; vrstni red po času prevzema; odpisan kos in kos v popravilu imata zgodovino; kos brez izposoj ima prazen seznam | kos se izbere s seznama `GET /api/kosi`, ki ima tudi odpisane kose |
 | US-12 | 2 član, termin, prevzem, vračilo, opomba, zamuda | `zgodovina.test.js`: vsa polja; zamuda vrnjenega in še izposojenega kosa, vračilo na zadnji dan brez zamude; deaktiviran član ostane. `test/frontend/skupno.test.js`: celice vrstice (`celiceIzposoje`) | |
 | US-12 | 3 brez urejanja in brisanja | `zgodovina.test.js`: POST, PUT, PATCH in DELETE vrnejo 404, baza ostane enaka | stran nima gumbov |
@@ -291,4 +295,6 @@ Frontend nima samodejnih testov v brskalniku. V brskalniku je bilo pregledano:
 
 8. 12. 2026 je bila stran *Zgodovina kosa* (US-12) pregledana v brskalniku prek MCP strežnika `playwright`: meni samo za skrbnika, izposojen KOLO-01 z zamudo 1 dan, vrnjen KOLO-02 z opombo, odpisan KUH-01 s praznim seznamom, brez gumbov za urejanje; članica je z `/zgodovina.html` preusmerjena na *Oprema*.
 
-US-12 je implementirana po specifikaciji `docs/specs/001-zgodovina-kosa/`. Zgodbe US-07 do US-11 niso implementirane, razen dela US-07 in US-08, ki ga MVP potrebuje.
+8. 12. 2026 je bila prek MCP strežnika `playwright` pregledana še stran *Zamude* (US-11): meni samo za skrbnika, KOLO-01 z e-naslovom (povezava `mailto:`) in zamudo 1 dan; po vračilu na strani *Rezervacije* sporočilo »Ni zamujenih vračil.«; članica je z `/zamude.html` preusmerjena na *Oprema*.
+
+US-11 in US-12 sta implementirani po specifikacijah `docs/specs/002-zamujena-vracila/` in `docs/specs/001-zgodovina-kosa/`. Zgodbe US-07 do US-10 niso implementirane, razen dela US-07 in US-08, ki ga MVP potrebuje.

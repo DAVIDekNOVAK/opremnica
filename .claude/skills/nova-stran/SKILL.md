@@ -57,5 +57,7 @@ Frontend nima ogrodja in ne koraka gradnje (ADR 0002). Vsaka stran je par `front
    (skill `testi-po-konvencijah`). Stran samo preveri v brskalniku z MCP `playwright`:
    `cd backend && npm run seed && npm start`, prijava kot ustrezna vloga, pregled vseh stanj (prazno, napaka,
    podatki), posnetek zaslona po želji.
+   Preizkus z dejanji (vračilo, odobritev) spremeni lokalno bazo: pred ponovitvijo ali pred naslednjim
+   preizkusom poženi `npm run seed -- --ponastavi` (vpraša za potrditev), sicer začetni primeri ne veljajo več.
 7. `npm run lint && npm test` in v `backend/test/frontend.test.js` po potrebi preveri, da strežnik streže novo
    stran.

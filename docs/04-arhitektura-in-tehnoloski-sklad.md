@@ -1,6 +1,6 @@
 # 04 – Arhitektura in tehnološki sklad
 
-> **Stanje:** arhitektura je postavljena in aplikacijo je mogoče lokalno zagnati. Izveden je celoten MVP, zgodbe US-01 do US-06: prijava in dostop po vlogi, pregled opreme in razpoložljivosti, oddaja rezervacije, odobritev ali zavrnitev, prevzem in vračilo. Izvedena je tudi US-12 (zgodovina izposoj kosa). Zgodbe US-07 do US-11 so še **načrtovane**; iz US-07 in US-08 je narejen samo del, ki ga MVP potrebuje. Pri posameznih delih spodaj je označeno, kaj je izvedeno.
+> **Stanje:** arhitektura je postavljena in aplikacijo je mogoče lokalno zagnati. Izveden je celoten MVP, zgodbe US-01 do US-06: prijava in dostop po vlogi, pregled opreme in razpoložljivosti, oddaja rezervacije, odobritev ali zavrnitev, prevzem in vračilo. Izvedeni sta tudi US-11 (zamujena vračila) in US-12 (zgodovina izposoj kosa). Zgodbe US-07 do US-10 so še **načrtovane**; iz US-07 in US-08 je narejen samo del, ki ga MVP potrebuje. Pri posameznih delih spodaj je označeno, kaj je izvedeno.
 
 ## Glavni deli sistema
 
@@ -38,7 +38,8 @@ Glavne poti API:
 | `POST /api/rezervacije` | prijavljeni | oddaja rezervacije (F03) | izvedeno |
 | `GET /api/rezervacije/moje` | prijavljeni | moje rezervacije (F08) | izvedeno kot podpora MVP: lasten seznam s stanjem, razlogom in zamudo |
 | `POST /api/rezervacije/:id/preklic` | lastnik, skrbnik | preklic (F07) | izvedeno kot podpora MVP: lastnik svojo oddano ali odobreno, skrbnik tujo odobreno z razlogom |
-| `GET /api/rezervacije` | skrbnik | seznami za obdelavo in zamude (F04–F06, F11) | izvedeno za F04–F06: vse aktivne rezervacije z oznako »za prevzem«, stanjem kosa in dnevi zamude; zaslon jih razdeli v sezname. Ločenega seznama zamud (F11) ni |
+| `GET /api/rezervacije` | skrbnik | seznami za obdelavo in zamude (F04–F06, F11) | izvedeno za F04–F06: vse aktivne rezervacije z oznako »za prevzem«, stanjem kosa in dnevi zamude; zaslon jih razdeli v sezname. Seznam zamud (F11) ima svojo pot, glej spodaj |
+| `GET /api/rezervacije/zamujene` | skrbnik | zamujena vračila (F11) | izvedeno (US-11): prevzete rezervacije z rokom pred danes, član z e-naslovom, dnevi zamude, od največje |
 | `POST /api/rezervacije/:id/odobritev`, `/zavrnitev` | skrbnik | odločitev o čakajoči rezervaciji (F04) | izvedeno |
 | `POST /api/rezervacije/:id/prevzem`, `/vracilo` | skrbnik | prevzem in vračilo (F05, F06) | izvedeno |
 | `GET /api/kosi`, `GET /api/kosi/:id/zgodovina` | skrbnik | seznam vseh kosov in zgodovina izposoj kosa (F12) | izvedeno (US-12, `backend/src/kosi.js`) |
