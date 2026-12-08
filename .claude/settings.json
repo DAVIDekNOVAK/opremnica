@@ -23,27 +23,16 @@
     ],
     "ask": [
       "Edit(/.github/workflows/**)",
-      "Write(/.github/workflows/**)",
       "Edit(/backend/src/shema.sql)",
-      "Write(/backend/src/shema.sql)",
       "Edit(/backend/src/zacetniPodatki.js)",
-      "Write(/backend/src/zacetniPodatki.js)",
       "Edit(/deploy/**)",
-      "Write(/deploy/**)",
       "Edit(/backend/.env.example)",
-      "Write(/backend/.env.example)",
       "Edit(**/package.json)",
-      "Write(**/package.json)",
       "Edit(**/package-lock.json)",
-      "Write(**/package-lock.json)",
       "Edit(/eslint.config.js)",
-      "Write(/eslint.config.js)",
       "Edit(/.claude/settings.json)",
-      "Write(/.claude/settings.json)",
       "Edit(/.claude/hooks/**)",
-      "Write(/.claude/hooks/**)",
       "Edit(/.mcp.json)",
-      "Write(/.mcp.json)",
       "Edit(/docs/adr/000*.md)",
       "Bash(npm install:*)",
       "Bash(npm i:*)",
@@ -116,5 +105,8 @@
     ]
   },
   "enableAllProjectMcpServers": false,
-  "enabledMcpjsonServers": ["playwright", "github"]
+  "enabledMcpjsonServers": [
+    "playwright",
+    "github"
+  ]
 }

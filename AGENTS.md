@@ -101,7 +101,8 @@ Nove odločitve, ki spremenijo arhitekturo ali sklad, zapiši kot ADR (skill `pi
 - `eslint.config.js`, `.claude/settings.json`, `.claude/hooks/`, `.mcp.json` – senzorji in varovala.
 - Obstoječi ADR-ji (`docs/adr/0001`–`0007`) – odločitev spremeniš z novim ADR-jem, ki starega nadomesti.
 
-Za te poti agent v `.claude/settings.json` dobi vprašanje za potrditev (`ask`).
+Za te poti agent v `.claude/settings.json` dobi vprašanje za potrditev (`ask`). Pravila za datoteke piši kot
+`Edit(...)`/`Read(...)`; `Edit` velja za vsa orodja, ki urejajo datoteke, pravila `Write(...)` se ne upoštevajo.
 
 ## Varnostne omejitve (`.claude/settings.json`)
 

@@ -289,4 +289,6 @@ Frontend nima samodejnih testov v brskalniku. V brskalniku je bilo pregledano:
 
 11. 11. 2026 je bil v brskalniku pregledan tudi tretji sklop: prevzem je pravilno zavrnjen, dokler prejšnji član kosa ne vrne; po vračilu uspe. Vračilo z enodnevno zamudo jo pravilno izpiše. Pri poškodbi je prazna opomba zavrnjena, veljavno vračilo pa kos označi kot »V popravilu« in pokaže prizadeto prihodnjo rezervacijo. Skrbnik jo prekliče z obveznim razlogom, član vidi stanje in razlog, kos v popravilu pa nima gumba za novo rezervacijo.
 
+8. 12. 2026 je bila stran *Zgodovina kosa* (US-12) pregledana v brskalniku prek MCP strežnika `playwright`: meni samo za skrbnika, izposojen KOLO-01 z zamudo 1 dan, vrnjen KOLO-02 z opombo, odpisan KUH-01 s praznim seznamom, brez gumbov za urejanje; članica je z `/zgodovina.html` preusmerjena na *Oprema*.
+
 US-12 je implementirana po specifikaciji `docs/specs/001-zgodovina-kosa/`. Zgodbe US-07 do US-11 niso implementirane, razen dela US-07 in US-08, ki ga MVP potrebuje.

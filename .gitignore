@@ -21,3 +21,6 @@ Thumbs.db
 
 # Poročila o pokritosti kode
 coverage/
+
+# posnetki in dnevniki MCP strežnika playwright
+.playwright-mcp/

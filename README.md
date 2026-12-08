@@ -147,7 +147,7 @@ Zagon na projektu:
 npm ci && npm ci --prefix backend                      # odvisnosti za lint in teste
 npx @playwright/mcp@0.0.86 install-browser chrome-for-testing   # samo prvič, brskalnik za MCP playwright
 export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)   # žeton za MCP github, samo v okolju
-claude                                                 # v korenu repozitorija; ob prvem zagonu odobri MCP strežnike
+claude                                                 # v korenu; ob prvem zagonu zaupaj mapi in odobri MCP strežnika
 ```
 
 Datoteke za agenta:
