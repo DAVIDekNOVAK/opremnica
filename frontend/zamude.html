@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zamude – Opremnica</title>
+  <link rel="stylesheet" href="slog.css">
+</head>
+<body hidden>
+  <header id="glava"></header>
+  <main>
+    <h1>Zamujena vračila</h1>
+    <p id="danes" class="podnaslov"></p>
+
+    <p id="napaka" class="napaka" role="alert" hidden></p>
+
+    <div class="tabela">
+      <table>
+        <thead>
+          <tr><th>Član</th><th>E-naslov</th><th>Kos</th><th>Vrniti do</th><th>Zamuda</th></tr>
+        </thead>
+        <tbody id="zamude"></tbody>
+      </table>
+    </div>
+    <p class="opomba">Vračilo evidentiraš na strani <a href="/rezervacije.html">Rezervacije</a>, v seznamu Izposojeno.</p>
+  </main>
+
+  <script type="module" src="zamude.js"></script>
+</body>
+</html>

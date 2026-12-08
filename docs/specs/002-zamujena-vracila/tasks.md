@@ -9,7 +9,7 @@ Vsaka naloga vključuje svoje teste. Po končani nalogi jo odkljukaj.
   - Pokrije: Z1–Z7
   - Končano, ko: testi za izbor (samo `PREVZETA` z rokom pred danes), rok danes, polnoč, vrstni red, polja,
     izginotje po vračilu, deaktiviranega člana ter 403/401 uspejo.
-- [ ] **T2 – Stran *Zamude***
+- [x] **T2 – Stran *Zamude***
   - Datoteke: `frontend/zamude.html`, `frontend/zamude.js` (nova), `frontend/skupno.js` (meni),
     `backend/test/frontend.test.js`
   - Pokrije: Z2, Z8
