@@ -26,9 +26,9 @@ export default [
     },
   },
 
-  // backend, vsi testi in ta datoteka tečejo v Node.js
+  // backend, MCP strežnik, vsi testi in ta datoteka tečejo v Node.js
   {
-    files: ['backend/**/*.js', 'test/**/*.js', '*.js'],
+    files: ['backend/**/*.js', 'mcp-server/**/*.js', 'test/**/*.js', '*.js'],
     languageOptions: {
       globals: globals.node,
     },

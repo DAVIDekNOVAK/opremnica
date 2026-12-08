@@ -3,6 +3,15 @@
     "playwright": {
       "command": "npx",
       "args": ["-y", "@playwright/mcp@0.0.86", "--isolated", "--browser", "chromium", "--viewport-size", "1280,800"]
+    },
+    "opremnica": {
+      "command": "node",
+      "args": ["mcp-server/src/streznik.js"],
+      "env": {
+        "OPREMNICA_URL": "${OPREMNICA_URL:-http://localhost:3000}",
+        "OPREMNICA_EMAIL": "${OPREMNICA_EMAIL}",
+        "OPREMNICA_GESLO": "${OPREMNICA_GESLO}"
+      }
     }
   }
 }

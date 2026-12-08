@@ -106,6 +106,7 @@
   },
   "enableAllProjectMcpServers": false,
   "enabledMcpjsonServers": [
-    "playwright"
+    "playwright",
+    "opremnica"
   ]
 }
