@@ -20,6 +20,7 @@ MVP je narejen: vseh šest zgodb US-01 do US-06 ([05 – Uporabniške zgodbe](do
 | US-04 Odobritev ali zavrnitev rezervacije | narejeno |
 | US-05 Evidentiranje prevzema | narejeno |
 | US-06 Evidentiranje vračila in stanja kosa | narejeno |
+| US-11 Zamujena vračila | narejeno (po MVP, [specifikacija](docs/specs/002-zamujena-vracila/spec.md)) |
 | US-12 Zgodovina izposoj kosa | narejeno (po MVP, [specifikacija](docs/specs/001-zgodovina-kosa/spec.md)) |
 
 Kaj deluje:
@@ -32,17 +33,18 @@ Kaj deluje:
 - skrbnik v seznamu *Za prevzem* evidentira prevzem. Ta je mogoč samo v rezerviranem terminu, za uporaben kos in če kos ni še pri prejšnjem članu; sicer sistem pove, zakaj ne,
 - skrbnik v seznamu *Izposojeno* evidentira vračilo in izbere »brez poškodb« ali »potrebuje popravilo« (z obvezno opombo). Vrnjen kos je takoj spet prost, kos v popravilu pa ni na voljo. Zamudo sistem izračuna iz datumov in je ne shranjuje,
 - če gre kos v popravilo, skrbnik dobi seznam njegovih še neizpeljanih rezervacij in jih z razlogom zavrne ali prekliče,
+- skrbnik na strani *Zamude* vidi prevzete kose z rokom pred današnjim dnem: član z e-naslovom, kos, rok in dnevi zamude, od največje (US-11),
 - skrbnik na strani *Zgodovina kosa* izbere kateri koli kos (tudi odpisanega) in vidi, kdo ga je imel: član, termin, prevzem, vračilo, opomba ob vračilu in zamuda, od najnovejšega prevzema (US-12),
 - administrator vidi seznam računov, samo za branje. Računi se naložijo z začetnimi podatki.
 
 ### Kaj ni del MVP
 
-Zgodbe US-07 do US-11 niso narejene. Iz njih je samo tisto, kar šest zgodb MVP potrebuje:
+Zgodbe US-07 do US-10 niso narejene. Iz njih je samo tisto, kar šest zgodb MVP potrebuje:
 
 - del US-07: lastnik prekliče svojo rezervacijo pred prevzemom, skrbnik pa tujo odobreno rezervacijo z razlogom,
 - del US-08: seznam lastnih rezervacij z razlogom in zamudo, brez izbire aktivne/pretekle.
 
-Urejanja opreme in kategorij (US-09), upravljanja uporabnikov (US-10) in ločenega seznama zamujenih vračil (US-11) ni. Zato kosa, ki je šel v popravilo, v aplikaciji še ni mogoče označiti kot popravljenega; za nov preizkus ponastavi začetne podatke (glej spodaj).
+Urejanja opreme in kategorij (US-09) in upravljanja uporabnikov (US-10) ni. Zato kosa, ki je šel v popravilo, v aplikaciji še ni mogoče označiti kot popravljenega; za nov preizkus ponastavi začetne podatke (glej spodaj).
 
 Razvojne naloge so na GitHub Project boardu: <https://github.com/users/MauriceCRRR/projects/5>
 
@@ -107,7 +109,7 @@ cd backend
 npm test
 ```
 
-Backend ima 106 testov (`node:test` in `supertest`). Preverjajo API proti sprejemnim kriterijem US-01 do US-06 in US-12 (tudi robne dneve termina, natanko 14 in 60 dni, hkratni oddaji, ponovljene odločitve, prevzem zunaj termina in nevrnjenega kosa, zamudo čez premik ure, ponovno vračilo), začetne podatke, datume po ljubljanskem času in trajnost celotne poti po ponovnem zagonu. Vsak test dobi svojo bazo v pomnilniku in nadzorovan današnji dan, zato se lokalne baze ne dotakne. Pet testov preverja nastavitve za namestitev (`/api/zdravje`, piškotek seje za HTTPS proxyjem). Katere kriterije pokriva kateri test, je v [05 – Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md#stanje-preverjanja).
+Backend ima 114 testov (`node:test` in `supertest`). Preverjajo API proti sprejemnim kriterijem US-01 do US-06, US-11 in US-12 (tudi robne dneve termina, natanko 14 in 60 dni, hkratni oddaji, ponovljene odločitve, prevzem zunaj termina in nevrnjenega kosa, zamudo čez premik ure, ponovno vračilo), začetne podatke, datume po ljubljanskem času in trajnost celotne poti po ponovnem zagonu. Vsak test dobi svojo bazo v pomnilniku in nadzorovan današnji dan, zato se lokalne baze ne dotakne. Pet testov preverja nastavitve za namestitev (`/api/zdravje`, piškotek seje za HTTPS proxyjem). Katere kriterije pokriva kateri test, je v [05 – Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md#stanje-preverjanja).
 
 ## CI/CD
 

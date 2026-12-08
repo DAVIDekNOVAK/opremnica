@@ -15,7 +15,7 @@ Vsaka naloga vključuje svoje teste. Po končani nalogi jo odkljukaj.
   - Pokrije: Z2, Z8
   - Končano, ko: stran pokaže seznam ali »Ni zamujenih vračil.«, meni ima *Zamude* samo za skrbnika, test
     strežbe strani uspe.
-- [ ] **T3 – Dokumentacija**
+- [x] **T3 – Dokumentacija**
   - Datoteke: `docs/05-uporabniske-zgodbe.md`, `docs/04-arhitektura-in-tehnoloski-sklad.md`, `README.md`, `spec.md`
   - Končano, ko: Stanje preverjanja ima vrstice US-11, README ima novo število testov in stanje zgodbe.
 - [ ] **T4 – Preverba**
