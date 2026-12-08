@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { AKTIVNA } from './baza.js';
-import { danes, lepDatum, lokalniCas, napakaTermina, razlikaDni } from './datumi.js';
+import { danes, lepDatum, lokalniCas, napakaTermina, razlikaDni, zamuda } from './datumi.js';
 import { samo } from './pravice.js';
 
 const NAJVEC_DNI = 14; // P2
@@ -16,14 +16,6 @@ function napakaOddaje({ kos, od, do: datumDo, namen }, danasnji) {
   if (razlikaDni(od, datumDo) + 1 > NAJVEC_DNI) return `Rezervacija lahko traja največ ${NAJVEC_DNI} dni`;
   if (namen?.length > 200) return 'Namen je predolg (največ 200 znakov)';
   return null;
-}
-
-// Dnevi zamude: dan vračila (ali danes, če kos še ni vrnjen) minus datum do.
-// Vedno izračunano iz datumov, nikoli shranjeno.
-function zamuda(r, danasnji) {
-  if (r.stanje !== 'PREVZETA' && r.stanje !== 'VRNJENA') return 0;
-  const dan = r.vrnjeno_ob ? r.vrnjeno_ob.slice(0, 10) : danasnji;
-  return Math.max(0, razlikaDni(r.datum_do, dan));
 }
 
 export function rezervacijePoti(baza, zdaj) {
