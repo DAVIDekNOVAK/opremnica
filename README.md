@@ -160,7 +160,8 @@ Datoteke za agenta:
 | [`.claude/hooks/eslint-po-urejanju.mjs`](.claude/hooks/eslint-po-urejanju.mjs) | po vsakem urejanju `.js` zažene `eslint --fix` na tej datoteki in vrne preostale napake agentu |
 | [`.claude/hooks/varovalo.mjs`](.claude/hooks/varovalo.mjs) | pred ukazom v lupini zavrne nevarne ukaze (`rm -rf`, force push, branje `.env` …) |
 | [`.claude/skills/`](.claude/skills) | skilli: `specifikacija` (spec → plan → tasks, s predlogami), `nova-api-pot`, `testi-po-konvencijah`, `nova-stran`, `pisanje-adr` |
-| [`.mcp.json`](.mcp.json) | MCP strežnika `playwright` (brskalnik za preizkus frontenda) in `github` (issues, PR, cevovod; žeton iz okolja) |
+| [`.mcp.json`](.mcp.json) | MCP strežniki `playwright` (brskalnik za preizkus frontenda), `github` (issues, PR, cevovod; žeton iz okolja) in `opremnica` (lasten, poverilnice iz okolja) |
+| [`mcp-server/`](mcp-server) | lasten MCP strežnik `opremnica`, s katerim agent uporablja aplikacijo (orodja, vir, zagon v [`mcp-server/README.md`](mcp-server/README.md)) |
 | [`docs/specs/`](docs/specs) | specifikacije funkcionalnosti, razvitih z agentom: `001-zgodovina-kosa` (US-12) |
 
 ## Tehnologije

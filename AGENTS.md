@@ -41,6 +41,7 @@ Testni računi (geslo `opremnica-2026`): `ana.novak@example.org` (član), `miha.
 - `frontend/` – ena stran = `<ime>.html` + `<ime>.js` (ES modul); skupno je v `skupno.js`, slog v `slog.css`.
 - `test/frontend/` – testi funkcij iz `frontend/skupno.js` z jsdom in lažnim `fetch`.
 - `docs/` – dokumentacija; `docs/specs/NNN-<ime>/` – specifikacije novih funkcionalnosti.
+- `mcp-server/` – lasten MCP strežnik `opremnica` (orodja nad REST API); opis v `mcp-server/README.md`.
 - `.claude/` – nastavitve agenta, hooki in skilli; `.mcp.json` – MCP strežniki.
 
 ## Dokumentacija – kdaj jo prebrati
@@ -123,6 +124,9 @@ Za te poti agent v `.claude/settings.json` dobi vprašanje za potrditev (`ask`).
 - `playwright` – brskalnik za ročni preizkus frontenda (frontend nima testov v brskalniku). Pred uporabo zaženi
   strežnik (`npm start` v `backend/`) in odpri `http://localhost:3000`. Prvič je treba namestiti brskalnik:
   `npx @playwright/mcp@0.0.86 install-browser chrome-for-testing`.
+- `opremnica` – lasten strežnik (`mcp-server/`): agent z njim **uporablja** aplikacijo (oprema, rezervacije,
+  oddaja, odločitev skrbnika). Potrebuje tekoč backend, `npm ci --prefix mcp-server` ter agentov račun v
+  `OPREMNICA_EMAIL`/`OPREMNICA_GESLO` (ustvari ga `backend/src/agentniRacun.js`). Piše v bazo – na produkciji ne.
 - `github` – issues, PR in stanje cevovoda za `DAVIDekNOVAK/opremnica`. Žeton prebere iz okoljske spremenljivke
   `GITHUB_PERSONAL_ACCESS_TOKEN`. Pisanje na GitHub (komentar, PR, merge) samo s potrditvijo uporabnika.
 
