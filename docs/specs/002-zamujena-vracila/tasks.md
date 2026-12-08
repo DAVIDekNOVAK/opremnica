@@ -18,7 +18,7 @@ Vsaka naloga vključuje svoje teste. Po končani nalogi jo odkljukaj.
 - [x] **T3 – Dokumentacija**
   - Datoteke: `docs/05-uporabniske-zgodbe.md`, `docs/04-arhitektura-in-tehnoloski-sklad.md`, `README.md`, `spec.md`
   - Končano, ko: Stanje preverjanja ima vrstice US-11, README ima novo število testov in stanje zgodbe.
-- [ ] **T4 – Preverba**
+- [x] **T4 – Preverba**
   - `npm run lint`, `npm test`, `npm test --prefix backend` – vse zeleno
   - ročni preizkus v brskalniku (MCP `playwright`)
   - posodobljena dokumentacija

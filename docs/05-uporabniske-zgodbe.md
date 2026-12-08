@@ -295,4 +295,6 @@ Frontend nima samodejnih testov v brskalniku. V brskalniku je bilo pregledano:
 
 8. 12. 2026 je bila stran *Zgodovina kosa* (US-12) pregledana v brskalniku prek MCP strežnika `playwright`: meni samo za skrbnika, izposojen KOLO-01 z zamudo 1 dan, vrnjen KOLO-02 z opombo, odpisan KUH-01 s praznim seznamom, brez gumbov za urejanje; članica je z `/zgodovina.html` preusmerjena na *Oprema*.
 
+8. 12. 2026 je bila prek MCP strežnika `playwright` pregledana še stran *Zamude* (US-11): meni samo za skrbnika, KOLO-01 z e-naslovom (povezava `mailto:`) in zamudo 1 dan; po vračilu na strani *Rezervacije* sporočilo »Ni zamujenih vračil.«; članica je z `/zamude.html` preusmerjena na *Oprema*.
+
 US-11 in US-12 sta implementirani po specifikacijah `docs/specs/002-zamujena-vracila/` in `docs/specs/001-zgodovina-kosa/`. Zgodbe US-07 do US-10 niso implementirane, razen dela US-07 in US-08, ki ga MVP potrebuje.
