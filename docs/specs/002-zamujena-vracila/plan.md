@@ -1,7 +1,7 @@
 # Tehnični načrt 002 – Zamujena vračila
 
 - Specifikacija: [spec.md](spec.md)
-- Status: osnutek (čaka na pregled)
+- Status: pregledan (David Novak, 2026-12-08)
 - Datum: 2026-12-08
 
 ## Povzetek
@@ -65,4 +65,4 @@ na *Rezervacije*, nato prazen seznam.
 
 ## Spremembe po pregledu
 
-- (dopolni po pregledu)
+- Pregledan brez popravkov.

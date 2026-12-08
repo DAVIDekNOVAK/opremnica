@@ -77,6 +77,23 @@ export function rezervacijePoti(baza, zdaj) {
 
   // skrbnikov pregled aktivnih rezervacij: čakajoče po času oddaje (najstarejša prva),
   // izposojene po roku vračila, odobrene po datumu začetka
+  // US-11: zamujena vračila – kos je pri članu, rok je bil pred današnjim dnem. Najstarejši rok
+  // pomeni največjo zamudo, zato SQL razvrsti po datumu do.
+  poti.get('/rezervacije/zamujene', samo('SKRBNIK'), (req, res) => {
+    const danasnji = danes(zdaj());
+    const rezervacije = baza.prepare(`
+      SELECT r.id, u.ime || ' ' || u.priimek AS clan, u.email, k.inventarna_oznaka, k.naziv,
+             r.datum_do, r.stanje
+      FROM rezervacija r
+      JOIN uporabnik u ON u.id = r.clan_id
+      JOIN kos_opreme k ON k.id = r.kos_id
+      WHERE r.stanje = 'PREVZETA' AND r.datum_do < ?
+      ORDER BY r.datum_do, k.inventarna_oznaka, r.id
+    `).all(danasnji);
+    // stanje je vedno PREVZETA; potrebuje ga samo zamuda(), v odgovor ne gre
+    res.json(rezervacije.map(({ stanje, ...r }) => ({ ...r, zamuda: zamuda({ stanje, ...r }, danasnji) })));
+  });
+
   poti.get('/rezervacije', samo('SKRBNIK'), (req, res) => {
     const danasnji = danes(zdaj());
     const rezervacije = baza.prepare(`
