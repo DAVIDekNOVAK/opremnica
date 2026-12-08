@@ -20,6 +20,7 @@ MVP je narejen: vseh šest zgodb US-01 do US-06 ([05 – Uporabniške zgodbe](do
 | US-04 Odobritev ali zavrnitev rezervacije | narejeno |
 | US-05 Evidentiranje prevzema | narejeno |
 | US-06 Evidentiranje vračila in stanja kosa | narejeno |
+| US-12 Zgodovina izposoj kosa | narejeno (po MVP, [specifikacija](docs/specs/001-zgodovina-kosa/spec.md)) |
 
 Kaj deluje:
 
@@ -31,16 +32,17 @@ Kaj deluje:
 - skrbnik v seznamu *Za prevzem* evidentira prevzem. Ta je mogoč samo v rezerviranem terminu, za uporaben kos in če kos ni še pri prejšnjem članu; sicer sistem pove, zakaj ne,
 - skrbnik v seznamu *Izposojeno* evidentira vračilo in izbere »brez poškodb« ali »potrebuje popravilo« (z obvezno opombo). Vrnjen kos je takoj spet prost, kos v popravilu pa ni na voljo. Zamudo sistem izračuna iz datumov in je ne shranjuje,
 - če gre kos v popravilo, skrbnik dobi seznam njegovih še neizpeljanih rezervacij in jih z razlogom zavrne ali prekliče,
+- skrbnik na strani *Zgodovina kosa* izbere kateri koli kos (tudi odpisanega) in vidi, kdo ga je imel: član, termin, prevzem, vračilo, opomba ob vračilu in zamuda, od najnovejšega prevzema (US-12),
 - administrator vidi seznam računov, samo za branje. Računi se naložijo z začetnimi podatki.
 
 ### Kaj ni del MVP
 
-Zgodbe US-07 do US-12 niso narejene. Iz njih je samo tisto, kar šest zgodb MVP potrebuje:
+Zgodbe US-07 do US-11 niso narejene. Iz njih je samo tisto, kar šest zgodb MVP potrebuje:
 
 - del US-07: lastnik prekliče svojo rezervacijo pred prevzemom, skrbnik pa tujo odobreno rezervacijo z razlogom,
 - del US-08: seznam lastnih rezervacij z razlogom in zamudo, brez izbire aktivne/pretekle.
 
-Urejanja opreme in kategorij (US-09), upravljanja uporabnikov (US-10), ločenega seznama zamujenih vračil (US-11) in zgodovine izposoj kosa (US-12) ni. Zato kosa, ki je šel v popravilo, v aplikaciji še ni mogoče označiti kot popravljenega; za nov preizkus ponastavi začetne podatke (glej spodaj).
+Urejanja opreme in kategorij (US-09), upravljanja uporabnikov (US-10) in ločenega seznama zamujenih vračil (US-11) ni. Zato kosa, ki je šel v popravilo, v aplikaciji še ni mogoče označiti kot popravljenega; za nov preizkus ponastavi začetne podatke (glej spodaj).
 
 Razvojne naloge so na GitHub Project boardu: <https://github.com/users/MauriceCRRR/projects/5>
 
@@ -105,7 +107,7 @@ cd backend
 npm test
 ```
 
-Backend ima 95 testov (`node:test` in `supertest`). Preverjajo API proti sprejemnim kriterijem US-01 do US-06 (tudi robne dneve termina, natanko 14 in 60 dni, hkratni oddaji, ponovljene odločitve, prevzem zunaj termina in nevrnjenega kosa, zamudo čez premik ure, ponovno vračilo), začetne podatke, datume po ljubljanskem času in trajnost celotne poti po ponovnem zagonu. Vsak test dobi svojo bazo v pomnilniku in nadzorovan današnji dan, zato se lokalne baze ne dotakne. Pet testov preverja nastavitve za namestitev (`/api/zdravje`, piškotek seje za HTTPS proxyjem). Katere kriterije pokriva kateri test, je v [05 – Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md#stanje-preverjanja).
+Backend ima 106 testov (`node:test` in `supertest`). Preverjajo API proti sprejemnim kriterijem US-01 do US-06 in US-12 (tudi robne dneve termina, natanko 14 in 60 dni, hkratni oddaji, ponovljene odločitve, prevzem zunaj termina in nevrnjenega kosa, zamudo čez premik ure, ponovno vračilo), začetne podatke, datume po ljubljanskem času in trajnost celotne poti po ponovnem zagonu. Vsak test dobi svojo bazo v pomnilniku in nadzorovan današnji dan, zato se lokalne baze ne dotakne. Pet testov preverja nastavitve za namestitev (`/api/zdravje`, piškotek seje za HTTPS proxyjem). Katere kriterije pokriva kateri test, je v [05 – Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md#stanje-preverjanja).
 
 ## CI/CD
 
@@ -135,6 +137,32 @@ npm ci && npm run lint && npm test          # v korenu: ESLint in testi frontend
 cd backend && npm ci && npm run test:coverage   # testi backenda s pokritostjo
 ```
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **Claude Code** (model Claude Opus 5.5). Agent v repozitoriju najde navodila, kontekst, ponovljive postopke, povratne informacije (lint, testi, hook) in dostop do zunanjih sistemov (MCP).
+
+Zagon na projektu:
+
+```bash
+npm ci && npm ci --prefix backend                      # odvisnosti za lint in teste
+npx @playwright/mcp@0.0.86 install-browser chrome-for-testing   # samo prvič, brskalnik za MCP playwright
+export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)   # žeton za MCP github, samo v okolju
+claude                                                 # v korenu repozitorija; ob prvem zagonu odobri MCP strežnike
+```
+
+Datoteke za agenta:
+
+| Datoteka | Namen |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | glavna navodila: ukazi, struktura, kdaj brati katero dokumentacijo, konvencije, potek dela, česa ne spreminjati, varnostne omejitve |
+| [`CLAUDE.md`](CLAUDE.md) | za Claude Code samo uvozi `AGENTS.md` |
+| [`.claude/settings.json`](.claude/settings.json) | dovoljenja: prepovedano branje `.env` in ključev, prepovedani nevarni ukazi, potrditev za občutljive datoteke; prijava hookov |
+| [`.claude/hooks/eslint-po-urejanju.mjs`](.claude/hooks/eslint-po-urejanju.mjs) | po vsakem urejanju `.js` zažene `eslint --fix` na tej datoteki in vrne preostale napake agentu |
+| [`.claude/hooks/varovalo.mjs`](.claude/hooks/varovalo.mjs) | pred ukazom v lupini zavrne nevarne ukaze (`rm -rf`, force push, branje `.env` …) |
+| [`.claude/skills/`](.claude/skills) | skilli: `specifikacija` (spec → plan → tasks, s predlogami), `nova-api-pot`, `testi-po-konvencijah`, `nova-stran`, `pisanje-adr` |
+| [`.mcp.json`](.mcp.json) | MCP strežnika `playwright` (brskalnik za preizkus frontenda) in `github` (issues, PR, cevovod; žeton iz okolja) |
+| [`docs/specs/`](docs/specs) | specifikacije funkcionalnosti, razvitih z agentom: `001-zgodovina-kosa` (US-12) |
+
 ## Tehnologije
 
 - Frontend: HTML, CSS in JavaScript brez ogrodja in brez koraka gradnje; pisava Google Sans Flex (licenca OFL) je priložena v `frontend/fonts/`, zato aplikacija ne kliče zunanjih strežnikov
@@ -147,9 +175,9 @@ cd backend && npm ci && npm run test:coverage   # testi backenda s pokritostjo
 
 ## Struktura
 
-- `backend/src/` – strežnik: `app.js` (seja, prijava, pravice), `oprema.js`, `rezervacije.js` in `uporabniki.js` (poti API), `baza.js` in `shema.sql` (SQLite), `zacetniPodatki.js` in `seed.js` (začetni podatki)
+- `backend/src/` – strežnik: `app.js` (seja, prijava, pravice), `oprema.js`, `rezervacije.js`, `kosi.js` in `uporabniki.js` (poti API), `baza.js` in `shema.sql` (SQLite), `zacetniPodatki.js` in `seed.js` (začetni podatki)
 - `backend/test/` – testi backenda
-- `test/frontend/` – testi skupnih funkcij frontenda (18 testov, `npm test` v korenu)
+- `test/frontend/` – testi skupnih funkcij frontenda (21 testov, `npm test` v korenu)
 - `eslint.config.js`, `package.json` (v korenu) – ESLint za ves projekt
 - `.github/workflows/ci-cd.yml` – cevovod CI/CD; `deploy/Dockerfile` – slika za Render
 - `frontend/` – strani HTML z enim skupnim slogom (`slog.css`) in skupnimi funkcijami (`skupno.js`); v `frontend/fonts/` sta pisava in njena licenca

@@ -78,6 +78,8 @@ Nove odločitve, ki spremenijo arhitekturo ali sklad, zapiši kot ADR (skill `pi
 ## Potek dela
 
 1. Preberi zgodbo ali specifikacijo in obstoječo kodo, ki jo spreminjaš.
+   **Delaj strogo v obsegu** zgodbe, specifikacije ali naloge: brez dodatnih funkcij, refaktorjev, orodij ali
+   dokumentov, ki jih nihče ni zahteval. Predloge za več zapiši v »Izven obsega« ali jih omeni uporabniku.
 2. Za novo funkcionalnost uporabi specifikacijski tok (skill `specifikacija`): `spec.md` → `plan.md` → `tasks.md`.
    Po `plan.md` se ustavi in počakaj, da ga uporabnik pregleda.
 3. Implementiraj po nalogah iz `tasks.md` in jih sproti odkljukaj. Testi gredo zraven kode, ne na koncu.

@@ -1,6 +1,6 @@
 # 04 – Arhitektura in tehnološki sklad
 
-> **Stanje:** arhitektura je postavljena in aplikacijo je mogoče lokalno zagnati. Izveden je celoten MVP, zgodbe US-01 do US-06: prijava in dostop po vlogi, pregled opreme in razpoložljivosti, oddaja rezervacije, odobritev ali zavrnitev, prevzem in vračilo. Zgodbe US-07 do US-12 so še **načrtovane**; iz US-07 in US-08 je narejen samo del, ki ga MVP potrebuje. Pri posameznih delih spodaj je označeno, kaj je izvedeno.
+> **Stanje:** arhitektura je postavljena in aplikacijo je mogoče lokalno zagnati. Izveden je celoten MVP, zgodbe US-01 do US-06: prijava in dostop po vlogi, pregled opreme in razpoložljivosti, oddaja rezervacije, odobritev ali zavrnitev, prevzem in vračilo. Izvedena je tudi US-12 (zgodovina izposoj kosa). Zgodbe US-07 do US-11 so še **načrtovane**; iz US-07 in US-08 je narejen samo del, ki ga MVP potrebuje. Pri posameznih delih spodaj je označeno, kaj je izvedeno.
 
 ## Glavni deli sistema
 
@@ -41,7 +41,8 @@ Glavne poti API:
 | `GET /api/rezervacije` | skrbnik | seznami za obdelavo in zamude (F04–F06, F11) | izvedeno za F04–F06: vse aktivne rezervacije z oznako »za prevzem«, stanjem kosa in dnevi zamude; zaslon jih razdeli v sezname. Ločenega seznama zamud (F11) ni |
 | `POST /api/rezervacije/:id/odobritev`, `/zavrnitev` | skrbnik | odločitev o čakajoči rezervaciji (F04) | izvedeno |
 | `POST /api/rezervacije/:id/prevzem`, `/vracilo` | skrbnik | prevzem in vračilo (F05, F06) | izvedeno |
-| `GET/POST/PUT /api/kosi`, `POST/PUT /api/kategorije`, `GET /api/kosi/:id/zgodovina` | skrbnik | oprema in zgodovina (F09, F12) | ni del MVP |
+| `GET /api/kosi`, `GET /api/kosi/:id/zgodovina` | skrbnik | seznam vseh kosov in zgodovina izposoj kosa (F12) | izvedeno (US-12, `backend/src/kosi.js`) |
+| `POST/PUT /api/kosi`, `POST/PUT /api/kategorije` | skrbnik | urejanje opreme (F09) | ni del MVP |
 | `GET/POST/PUT /api/uporabniki` | administrator | uporabniki in vloge (F10) | delno: samo seznam računov; urejanje ni del MVP |
 
 Vse poti razen prijave zahtevajo prijavo. Napake imajo obliko `{ "napaka": "sporočilo" }`. Statusi: 400 za neveljaven vnos, 401 brez prijave, 403 za napačno vlogo ali tujo rezervacijo, 404 za neobstoječ kos ali rezervacijo, 409, kadar zahteva ni več mogoča (prekrivanje, kos ni uporaben, rezervacija ni več v pričakovanem stanju).

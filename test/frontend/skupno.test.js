@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { api, dni, el, gumb, lepCas, lepDatum, lepTermin, napolni, pokazi, vrstica, znacka } from '../../frontend/skupno.js';
+import { api, celiceIzposoje, dni, el, gumb, lepCas, lepDatum, lepTermin, napolni, pokazi, vrstica, znacka } from '../../frontend/skupno.js';
 
 let dom;
 
@@ -107,6 +107,32 @@ describe('elementi strani', () => {
     assert.equal(g.disabled, false);
   });
 
+});
+
+describe('zgodovina kosa (US-12)', () => {
+  const izposoja = {
+    clan: 'Nik Zupan', datum_od: '2026-11-08', datum_do: '2026-11-10', prevzeto_ob: '2026-11-08T17:05:00',
+    vrnjeno_ob: '2026-11-12T09:30:00', opomba_vracila: 'prasket na okvirju', zamuda: 2,
+  };
+  const besedila = (r) => celiceIzposoje(r).map((c) => (typeof c === 'string' ? c : c.textContent));
+
+  test('vrnjena izposoja z opombo in zamudo', () => {
+    assert.deepEqual(besedila(izposoja), [
+      'Nik Zupan', '8. 11. 2026 – 10. 11. 2026', '8. 11. 2026 17:05', '12. 11. 2026 09:30', 'prasket na okvirju', '2 dneva',
+    ]);
+  });
+
+  test('vrnjena pravočasno in brez opombe ima pomišljaja', () => {
+    const celice = besedila({ ...izposoja, opomba_vracila: null, zamuda: 0 });
+    assert.deepEqual(celice.slice(4), ['–', '–']);
+  });
+
+  test('še izposojen kos ima značko namesto časa vračila', () => {
+    const celice = celiceIzposoje({ ...izposoja, vrnjeno_ob: null, opomba_vracila: null, zamuda: 1 });
+    assert.equal(celice[3].className, 'znacka prevzeta');
+    assert.equal(celice[3].textContent, 'še izposojen');
+    assert.equal(celice[5].textContent, '1 dan');
+  });
 });
 
 describe('klici API', () => {

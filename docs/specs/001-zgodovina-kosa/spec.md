@@ -2,7 +2,7 @@
 
 - Zgodba: US-12 Zgodovina izposoj kosa (`docs/05-uporabniske-zgodbe.md`)
 - Funkcionalnost: F12 Zgodovina izposoj kosa (`docs/02-funkcionalnosti-in-obseg.md`)
-- Status: osnutek
+- Status: implementirano
 - Datum: 2026-12-08
 
 ## Zgodba

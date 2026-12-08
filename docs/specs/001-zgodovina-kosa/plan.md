@@ -1,7 +1,7 @@
 # Tehnični načrt 001 – Zgodovina izposoj kosa
 
 - Specifikacija: [spec.md](spec.md)
-- Status: osnutek (čaka na pregled)
+- Status: pregledan (David Novak, 2026-12-08)
 - Datum: 2026-12-08
 
 ## Povzetek
@@ -93,4 +93,4 @@ KUH-01 (odpisan, prazno), FOTO-02 po celotni poti rezervacija → prevzem → vr
 
 ## Spremembe po pregledu
 
-- (dopolni po pregledu)
+- Pregledan brez vsebinskih popravkov. Napotek uporabnika: delati samo to, kar zahteva naloga (brez dodatkov izven specifikacije).
