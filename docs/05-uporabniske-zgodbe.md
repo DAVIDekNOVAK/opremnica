@@ -238,7 +238,7 @@ Primeri so bili načrtovani pred implementacijo. Stolpec *Stanje* pove, kateri s
 
 ## Stanje preverjanja
 
-Stanje po tretjem, zadnjem sklopu MVP (US-01 do US-06). Samodejni testi so v `backend/test/` in se zaženejo z `npm test`. Trenutno jih je 90 in vsi uspejo. Testi uporabljajo svojo bazo v pomnilniku in nadzorovan današnji dan (sreda, 11. 11. 2026), ki ga lahko premaknejo, da preverijo prevzem in vračilo na druge dni. Kjer zahteva mora biti zavrnjena, test preveri tudi, da se v bazi ni nič spremenilo.
+Stanje po tretjem, zadnjem sklopu MVP (US-01 do US-06). Samodejni testi so v `backend/test/` in se zaženejo z `npm test`. Trenutno jih je 106 in vsi uspejo. Testi uporabljajo svojo bazo v pomnilniku in nadzorovan današnji dan (sreda, 11. 11. 2026), ki ga lahko premaknejo, da preverijo prevzem in vračilo na druge dni. Kjer zahteva mora biti zavrnjena, test preveri tudi, da se v bazi ni nič spremenilo.
 
 | Zgodba | Kriterij | Samodejni test | Opomba |
 |---|---|---|---|
@@ -274,6 +274,10 @@ Stanje po tretjem, zadnjem sklopu MVP (US-01 do US-06). Samodejni testi so v `ba
 | US-06 | 3 zamuda | `vracilo.test.js`: dnevi zamude pred vračilom in po njem, zadnji dan brez zamude, polnoč po ljubljanskem času, premik ure jeseni in spomladi; v bazi ni stolpca za zamudo | |
 | US-06 | 4 ponovno vračilo (R2) | `vracilo.test.js`: 409, čas, opomba in stanje kosa ostanejo | |
 | US-06 | 5 prizadete rezervacije | `vracilo.test.js`: odgovor našteje še neizpeljane rezervacije kosa; prevzem je blokiran; skrbnik jih zavrne oziroma prekliče z razlogom, član razlog vidi | seznam na zaslonu nariše frontend (`rezervacije.js`) |
+| US-12 | 1 samo `PREVZETA`/`VRNJENA`, od najnovejše | `zgodovina.test.js`: druga stanja in drugi kosi niso zraven; vrstni red po času prevzema; odpisan kos in kos v popravilu imata zgodovino; kos brez izposoj ima prazen seznam | kos se izbere s seznama `GET /api/kosi`, ki ima tudi odpisane kose |
+| US-12 | 2 član, termin, prevzem, vračilo, opomba, zamuda | `zgodovina.test.js`: vsa polja; zamuda vrnjenega in še izposojenega kosa, vračilo na zadnji dan brez zamude; deaktiviran član ostane. `test/frontend/skupno.test.js`: celice vrstice (`celiceIzposoje`) | |
+| US-12 | 3 brez urejanja in brisanja | `zgodovina.test.js`: POST, PUT, PATCH in DELETE vrnejo 404, baza ostane enaka | stran nima gumbov |
+| US-12 | 4 član in administrator 403 | `zgodovina.test.js`: 403 na obeh poteh, neprijavljen 401; neobstoječ ali neveljaven kos 404 | specifikacija: `docs/specs/001-zgodovina-kosa/` |
 | US-03 do US-06 | celotna pot | `vracilo.test.js`: rezervacija, odobritev, prevzem in pozno vračilo s poškodbo, pred vsakim korakom ponovni zagon nad isto datoteko baze | |
 
 Poleg tega `datumi.test.js` preveri današnji dan po ljubljanskem času (tudi ob prehodu na zimski čas), veljavnost datumov in štetje dni, `baza.test.js` začetne podatke, omejitve v bazi in trajnost, `preklic.test.js` preklic lastne rezervacije in skrbnikov preklic odobrene rezervacije z razlogom (podpora MVP, del US-07), `frontend.test.js` pa, da frontend streže isti strežnik.
@@ -285,4 +289,6 @@ Frontend nima samodejnih testov v brskalniku. V brskalniku je bilo pregledano:
 
 11. 11. 2026 je bil v brskalniku pregledan tudi tretji sklop: prevzem je pravilno zavrnjen, dokler prejšnji član kosa ne vrne; po vračilu uspe. Vračilo z enodnevno zamudo jo pravilno izpiše. Pri poškodbi je prazna opomba zavrnjena, veljavno vračilo pa kos označi kot »V popravilu« in pokaže prizadeto prihodnjo rezervacijo. Skrbnik jo prekliče z obveznim razlogom, član vidi stanje in razlog, kos v popravilu pa nima gumba za novo rezervacijo.
 
-Zgodbe US-07 do US-12 niso implementirane, razen dela US-07 in US-08, ki ga MVP potrebuje.
+8. 12. 2026 je bila stran *Zgodovina kosa* (US-12) pregledana v brskalniku prek MCP strežnika `playwright`: meni samo za skrbnika, izposojen KOLO-01 z zamudo 1 dan, vrnjen KOLO-02 z opombo, odpisan KUH-01 s praznim seznamom, brez gumbov za urejanje; članica je z `/zgodovina.html` preusmerjena na *Oprema*.
+
+US-12 je implementirana po specifikaciji `docs/specs/001-zgodovina-kosa/`. Zgodbe US-07 do US-11 niso implementirane, razen dela US-07 in US-08, ki ga MVP potrebuje.

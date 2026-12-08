@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zgodovina kosa – Opremnica</title>
+  <link rel="stylesheet" href="slog.css">
+</head>
+<body hidden>
+  <header id="glava"></header>
+  <main>
+    <h1>Zgodovina kosa</h1>
+    <p class="podnaslov">Kdo je imel kos in kako ga je vrnil, od najnovejšega prevzema.</p>
+
+    <form class="filter">
+      <label>Kos
+        <select name="kos" id="kos"></select>
+      </label>
+    </form>
+
+    <p id="napaka" class="napaka" role="alert" hidden></p>
+
+    <section id="zgodovina" hidden>
+      <h2 id="naslovKosa"></h2>
+      <p id="podatkiKosa" class="podnaslov"></p>
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr><th>Član</th><th>Termin</th><th>Prevzeto</th><th>Vrnjeno</th><th>Opomba ob vračilu</th><th>Zamuda</th></tr>
+          </thead>
+          <tbody id="izposoje"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="zgodovina.js"></script>
+</body>
+</html>

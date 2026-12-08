@@ -3,6 +3,7 @@ import express from 'express';
 import session from 'express-session';
 import { danes } from './datumi.js';
 import { preveriGeslo } from './gesla.js';
+import { kosiPoti } from './kosi.js';
 import { opremaPoti } from './oprema.js';
 import { rezervacijePoti } from './rezervacije.js';
 import { uporabnikiPoti } from './uporabniki.js';
@@ -77,6 +78,7 @@ export function ustvariApp({ baza, skrivnost, zdaj = () => new Date(), zaProxyje
   app.use('/api', opremaPoti(baza));
   app.use('/api', rezervacijePoti(baza, zdaj));
   app.use('/api', uporabnikiPoti(baza));
+  app.use('/api', kosiPoti(baza, zdaj));
   app.use('/api', (req, res) => res.status(404).json({ napaka: 'Ta pot ne obstaja' }));
 
   // frontend z istega strežnika (isti izvor, brez CORS)

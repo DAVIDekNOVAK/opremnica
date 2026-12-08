@@ -48,3 +48,11 @@ export function napakaTermina(od, datumDo) {
   if (datumDo < od) return 'Datum do ne sme biti pred datumom od';
   return null;
 }
+
+// Dnevi zamude rezervacije: dan vračila (ali danes, če kos še ni vrnjen) minus datum do.
+// Vedno izračunano iz datumov, nikoli shranjeno.
+export function zamuda(r, danasnji) {
+  if (r.stanje !== 'PREVZETA' && r.stanje !== 'VRNJENA') return 0;
+  const dan = r.vrnjeno_ob ? r.vrnjeno_ob.slice(0, 10) : danasnji;
+  return Math.max(0, razlikaDni(r.datum_do, dan));
+}

@@ -7,6 +7,7 @@ const VLOGE = { CLAN: 'član', SKRBNIK: 'skrbnik', ADMIN: 'administrator' };
 
 const MENI = [
   { naslov: 'Rezervacije', stran: '/rezervacije.html', vloga: 'SKRBNIK' },
+  { naslov: 'Zgodovina kosa', stran: '/zgodovina.html', vloga: 'SKRBNIK' },
   { naslov: 'Uporabniki', stran: '/uporabniki.html', vloga: 'ADMIN' },
   { naslov: 'Oprema', stran: '/oprema.html' },
   { naslov: 'Moje rezervacije', stran: '/moje.html' },
@@ -54,6 +55,18 @@ export function lepTermin(od, datumDo) {
 export function dni(n) {
   if (n === 1) return '1 dan';
   return n === 2 ? '2 dneva' : `${n} dni`;
+}
+
+// US-12: celice ene izposoje v zgodovini kosa: član, termin, prevzem, vračilo, opomba, zamuda
+export function celiceIzposoje(r) {
+  return [
+    r.clan,
+    lepTermin(r.datum_od, r.datum_do),
+    lepCas(r.prevzeto_ob),
+    r.vrnjeno_ob ? lepCas(r.vrnjeno_ob) : znacka('prevzeta', 'še izposojen'),
+    r.opomba_vracila || '–',
+    r.zamuda ? znacka('zamuda', dni(r.zamuda)) : '–',
+  ];
 }
 
 // besedilo v element; prazno besedilo ga skrije
