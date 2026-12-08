@@ -7,6 +7,7 @@ const VLOGE = { CLAN: 'član', SKRBNIK: 'skrbnik', ADMIN: 'administrator' };
 
 const MENI = [
   { naslov: 'Rezervacije', stran: '/rezervacije.html', vloga: 'SKRBNIK' },
+  { naslov: 'Zamude', stran: '/zamude.html', vloga: 'SKRBNIK' },
   { naslov: 'Zgodovina kosa', stran: '/zgodovina.html', vloga: 'SKRBNIK' },
   { naslov: 'Uporabniki', stran: '/uporabniki.html', vloga: 'ADMIN' },
   { naslov: 'Oprema', stran: '/oprema.html' },
