@@ -148,8 +148,7 @@ Zagon na projektu:
 ```bash
 npm ci && npm ci --prefix backend                      # odvisnosti za lint in teste
 npx @playwright/mcp@0.0.86 install-browser chrome-for-testing   # samo prvič, brskalnik za MCP playwright
-export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)   # žeton za MCP github, samo v okolju
-claude                                                 # v korenu; ob prvem zagonu zaupaj mapi in odobri MCP strežnika
+claude                                                 # v korenu; ob prvem zagonu zaupaj mapi in odobri MCP strežnik
 ```
 
 Datoteke za agenta:
@@ -161,8 +160,8 @@ Datoteke za agenta:
 | [`.claude/settings.json`](.claude/settings.json) | dovoljenja: prepovedano branje `.env` in ključev, prepovedani nevarni ukazi, potrditev za občutljive datoteke; prijava hookov |
 | [`.claude/hooks/eslint-po-urejanju.mjs`](.claude/hooks/eslint-po-urejanju.mjs) | po vsakem urejanju `.js` zažene `eslint --fix` na tej datoteki in vrne preostale napake agentu |
 | [`.claude/hooks/varovalo.mjs`](.claude/hooks/varovalo.mjs) | pred ukazom v lupini zavrne nevarne ukaze (`rm -rf`, force push, branje `.env` …) |
-| [`.claude/skills/`](.claude/skills) | skilli: `specifikacija` (spec → plan → tasks, s predlogami), `nova-api-pot`, `testi-po-konvencijah`, `nova-stran`, `pisanje-adr` |
-| [`.mcp.json`](.mcp.json) | MCP strežnika `playwright` (brskalnik za preizkus frontenda) in `github` (issues, PR, cevovod; žeton iz okolja) |
+| [`.claude/skills/`](.claude/skills) | skilli: `specifikacija` (spec → plan → tasks, s predlogami), `nova-api-pot`, `testi-po-konvencijah`, `nova-stran` |
+| [`.mcp.json`](.mcp.json) | MCP strežnik `playwright` (brskalnik za preizkus frontenda) |
 | [`docs/specs/`](docs/specs) | specifikacije funkcionalnosti, razvitih z agentom: `001-zgodovina-kosa` (US-12) |
 
 ## Tehnologije

@@ -106,7 +106,6 @@
   },
   "enableAllProjectMcpServers": false,
   "enabledMcpjsonServers": [
-    "playwright",
-    "github"
+    "playwright"
   ]
 }
