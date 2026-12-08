@@ -4,14 +4,6 @@
       "command": "npx",
       "args": ["-y", "@playwright/mcp@0.0.86", "--isolated", "--browser", "chromium", "--viewport-size", "1280,800"]
     },
-    "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "headers": {
-        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}",
-        "X-MCP-Toolsets": "repos,issues,pull_requests,actions"
-      }
-    },
     "opremnica": {
       "command": "node",
       "args": ["mcp-server/src/streznik.js"],

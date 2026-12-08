@@ -54,7 +54,7 @@ Testni računi (geslo `opremnica-2026`): `ana.novak@example.org` (član), `miha.
 | `docs/06-wireframes.md` | dodajaš ali spreminjaš stran v frontendu |
 | `docs/specs/NNN-*/` | implementiraš funkcionalnost, ki ima specifikacijo (najprej `spec.md`, nato `tasks.md`) |
 
-Nove odločitve, ki spremenijo arhitekturo ali sklad, zapiši kot ADR (skill `pisanje-adr`).
+Nove odločitve, ki spremenijo arhitekturo ali sklad, zapiši kot ADR po predlogi `docs/adr/adr-template.md`.
 
 ## Konvencije kodiranja
 
@@ -116,7 +116,7 @@ Za te poti agent v `.claude/settings.json` dobi vprašanje za potrditev (`ask`).
 - Hook `.claude/hooks/eslint-po-urejanju.mjs` (PostToolUse, Edit/Write) po vsakem urejanju `.js` datoteke zažene
   `eslint --fix` na tej datoteki; preostale napake vrne agentu, ki jih mora popraviti.
 - Brez vprašanja so dovoljeni samo lint, testi, branje gita in `gh` za branje (`allow`).
-- Skrivnosti (`SESSION_SECRET`, `GITHUB_PERSONAL_ACCESS_TOKEN`) so samo v okoljskih spremenljivkah, nikoli v
+- Skrivnosti (npr. `SESSION_SECRET`) so samo v okoljskih spremenljivkah, nikoli v
   datotekah repozitorija.
 
 ## MCP strežniki (`.mcp.json`)
@@ -127,9 +127,7 @@ Za te poti agent v `.claude/settings.json` dobi vprašanje za potrditev (`ask`).
 - `opremnica` – lasten strežnik (`mcp-server/`): agent z njim **uporablja** aplikacijo (oprema, rezervacije,
   oddaja, odločitev skrbnika). Potrebuje tekoč backend, `npm ci --prefix mcp-server` ter agentov račun v
   `OPREMNICA_EMAIL`/`OPREMNICA_GESLO` (ustvari ga `backend/src/agentniRacun.js`). Piše v bazo – na produkciji ne.
-- `github` – issues, PR in stanje cevovoda za `DAVIDekNOVAK/opremnica`. Žeton prebere iz okoljske spremenljivke
-  `GITHUB_PERSONAL_ACCESS_TOKEN`. Pisanje na GitHub (komentar, PR, merge) samo s potrditvijo uporabnika.
 
 ## Skilli (`.claude/skills/`)
 
-`specifikacija` (spec → plan → tasks), `nova-api-pot`, `testi-po-konvencijah`, `nova-stran`, `pisanje-adr`.
+`specifikacija` (spec → plan → tasks), `nova-api-pot`, `testi-po-konvencijah`, `nova-stran`.

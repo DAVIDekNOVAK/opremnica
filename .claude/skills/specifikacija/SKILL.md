@@ -25,7 +25,7 @@ Vse je v slovenščini.
   če da, to izrecno označi za potrditev), frontend (stran, povezava nanjo, gradniki iz `skupno.js`), testi
   (katera datoteka, kateri primeri), dokumentacija, ki se posodobi, tveganja.
 - Vsako odločitev poveži z zahtevo iz `spec.md` (»Z3 → …«). Odločitev, ki spremeni arhitekturo → ADR
-  (skill `pisanje-adr`).
+  (predloga `docs/adr/adr-template.md`).
 - **Ko je `plan.md` napisan, se ustavi in prosi uporabnika za pregled.** Njegove popravke vnesi v plan
   (razdelek »Spremembe po pregledu«), šele nato pišeš `tasks.md`.
 
